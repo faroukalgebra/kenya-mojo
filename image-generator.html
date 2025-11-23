@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEMA Website Image Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #DE2910;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .generator-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 2px dashed #006600;
+            border-radius: 10px;
+        }
+        
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .preview-card {
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .preview-card canvas {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .btn {
+            background: #DE2910;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #b32010;
+        }
+        
+        .btn-download {
+            background: #006600;
+        }
+        
+        .btn-download:hover {
+            background: #004d00;
+        }
+        
+        .instructions {
+            background: #e8f4e8;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .instructions h3 {
+            color: #006600;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            list-style-position: inside;
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .file-structure {
+            background: #2d2d2d;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ KEMA Website Image Generator</h1>
+        
+        <div class="instructions">
+            <h3>📋 How to Use This Generator</h3>
+            <p>This tool creates placeholder images for your KEMA website. Click "Generate Images" to create them, then "Download All Images" to get a ZIP file.</p>
+        </div>
+
+        <!-- Image Generator Section -->
+        <div class="generator-section">
+            <h2>Step 1: Generate Placeholder Images</h2>
+            <button class="btn" onclick="generateAllImages()">Generate All Images</button>
+            <button class="btn btn-download" onclick="downloadAllImages()">Download All Images as ZIP</button>
+            
+            <div class="image-preview" id="imagePreview">
+                <!-- Images will be generated here -->
+            </div>
+        </div>
+
+        <!-- Image Requirements Section -->
+        <div class="generator-section">
+            <h2>Step 2: Recommended Real Images</h2>
+            <div class="instructions">
+                <h3>📸 Essential Photos for KEMA Website</h3>
+                
+                <h4>🎯 Hero Section Images:</h4>
+                <ul>
+                    <li><strong>hero-bg.jpg</strong> (1920x1080px) - Large group photo of KEMA community gathering</li>
+                    <li><strong>hero-mobile.jpg</strong> (800x1200px) - Vertical version for mobile devices</li>
+                </ul>
+                
+                <h4>🏢 About Section Images:</h4>
+                <ul>
+                    <li><strong>team-group.jpg</strong> (1200x800px) - KEMA leadership team photo</li>
+                    <li><strong>community-event.jpg</strong> (1000x667px) - Community event or meeting</li>
+                    <li><strong>embassy-meeting.jpg</strong> (800x600px) - Meeting with Kenyan Embassy officials</li>
+                </ul>
+                
+                <h4>🎭 Cultural Images:</h4>
+                <ul>
+                    <li><strong>kenyan-culture.jpg</strong> (1000x750px) - Traditional Kenyan artifacts or attire</li>
+                    <li><strong>food-cuisine.jpg</strong> (800x600px) - Kenyan cuisine display</li>
+                    <li><strong>dance-performance.jpg</strong> (1200x800px) - Cultural dance or performance</li>
+                </ul>
+                
+                <h4>📈 Objectives Images:</h4>
+                <ul>
+                    <li><strong>unity-gathering.jpg</strong> (1000x667px) - Community unity event</li>
+                    <li><strong>education-support.jpg</strong> (800x600px) - Educational or scholarship support</li>
+                    <li><strong>business-network.jpg</strong> (1000x750px) - Business or investment meeting</li>
+                </ul>
+                
+                <h4>👥 Team & Leadership:</h4>
+                <ul>
+                    <li><strong>founders.jpg</strong> (800x600px) - Founders or pioneers</li>
+                    <li><strong>committee-members.jpg</strong> (1000x667px) - Current committee members</li>
+                    <li><strong>volunteers.jpg</strong> (1200x800px) - Volunteers in action</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- File Structure Section -->
+        <div class="generator-section">
+            <h2>Step 3: Website File Structure</h2>
+            <div class="file-structure">
+kema-website/<br>
+├── index.html<br>
+├── style.css<br>
+├── script.js<br>
+├── images/<br>
+│   ├── hero-bg.jpg<br>
+│   ├── hero-mobile.jpg<br>
+│   ├── logo.png<br>
+│   ├── team-group.jpg<br>
+│   ├── community-event.jpg<br>
+│   ├── embassy-meeting.jpg<br>
+│   ├── kenyan-culture.jpg<br>
+│   ├── food-cuisine.jpg<br>
+│   ├── dance-performance.jpg<br>
+│   ├── unity-gathering.jpg<br>
+│   ├── education-support.jpg<br>
+│   ├── business-network.jpg<br>
+│   ├── founders.jpg<br>
+│   ├── committee-members.jpg<br>
+│   └── volunteers.jpg<br>
+└── README.md
+            </div>
+        </div>
+
+        <!-- Photography Tips -->
+        <div class="generator-section">
+            <h2>Step 4: Photography Tips</h2>
+            <div class="instructions">
+                <h3>📷 Professional Photo Guidelines</h3>
+                
+                <h4>✅ Do's:</h4>
+                <ul>
+                    <li>Use natural lighting when possible</li>
+                    <li>Capture genuine, smiling faces</li>
+                    <li>Show diversity in age, gender, and background</li>
+                    <li>Include Kenyan cultural elements (flags, artifacts, attire)</li>
+                    <li>Show community interaction and unity</li>
+                    <li>Use high resolution (minimum 1920x1080 for hero images)</li>
+                </ul>
+                
+                <h4>❌ Don'ts:</h4>
+                <ul>
+                    <li>Avoid blurry or dark photos</li>
+                    <li>Don't use photos with sensitive personal information</li>
+                    <li>Avoid photos with political or religious bias</li>
+                    <li>Don't use copyrighted images without permission</li>
+                    <li>Avoid overly posed or unnatural looking photos</li>
+                </ul>
+                
+                <h4>🎨 Image Optimization:</h4>
+                <ul>
+                    <li>Compress images for web (use tools like TinyPNG)</li>
+                    <li>Use WebP format for better performance</li>
+                    <li>Keep file sizes under 500KB each</li>
+                    <li>Use descriptive file names (not IMG_1234.jpg)</li>
+                    <li>Add alt text for accessibility</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Start -->
+        <div class="generator-section">
+            <h2>🚀 Quick Start Instructions</h2>
+            <div class="instructions">
+                <ol>
+                    <li>Generate placeholder images using this tool</li>
+                    <li>Download the ZIP file with all placeholders</li>
+                    <li>Replace placeholders with real KEMA photos as you get them</li>
+                    <li>Follow the photography guidelines above</li>
+                    <li>Optimize images before uploading to website</li>
+                    <li>Update image paths in your HTML code</li>
+                </ol>
+                
+                <p><strong>Need professional photos?</strong> Consider hiring a local photographer for a KEMA event or using high-quality stock photos that represent Kenyan culture and community.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include required libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script>
+        // Image configurations
+        const imageConfigs = [
+            { id: 'hero-bg', name: 'hero-bg.jpg', width: 1920, height: 1080, text: 'KEMA Community Gathering' },
+            { id: 'hero-mobile', name: 'hero-mobile.jpg', width: 800, height: 1200, text: 'Mobile Hero Image' },
+            { id: 'team-group', name: 'team-group.jpg', width: 1200, height: 800, text: 'KEMA Leadership Team' },
+            { id: 'community-event', name: 'community-event.jpg', width: 1000, height: 667, text: 'Community Event' },
+            { id: 'kenyan-culture', name: 'kenyan-culture.jpg', width: 1000, height: 750, text: 'Kenyan Culture' },
+            { id: 'food-cuisine', name: 'food-cuisine.jpg', width: 800, height: 600, text: 'Kenyan Cuisine' },
+            { id: 'unity-gathering', name: 'unity-gathering.jpg', width: 1000, height: 667, text: 'Unity Gathering' },
+            { id: 'education-support', name: 'education-support.jpg', width: 800, height: 600, text: 'Education Support' }
+        ];
+
+        // Generate a single image
+        function generateImage(config) {
+            const canvas = document.createElement('canvas');
+            canvas.width = config.width;
+            canvas.height = config.height;
+            canvas.id = `canvas-${config.id}`;
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, config.width, config.height);
+            gradient.addColorStop(0, '#000000');
+            gradient.addColorStop(1, '#006600');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, config.width, config.height);
+            
+            // Add text
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `bold ${Math.min(config.width, config.height) / 20}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Wrap text
+            const words = config.text.split(' ');
+            let line = '';
+            const lines = [];
+            const maxWidth = config.width * 0.8;
+            const lineHeight = Math.min(config.width, config.height) / 15;
+            
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && i > 0) {
+                    lines.push(line);
+                    line = words[i] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line);
+            
+            // Draw lines
+            const startY = config.height / 2 - (lines.length - 1) * lineHeight / 2;
+            lines.forEach((line, index) => {
+                ctx.fillText(line.trim(), config.width / 2, startY + index * lineHeight);
+            });
+            
+            // Add KEMA logo placeholder
+            ctx.fillStyle = '#DE2910';
+            ctx.font = `bold ${Math.min(config.width, config.height) / 15}px Arial`;
+            ctx.fillText('KEMA', config.width / 2, config.height / 6);
+            
+            // Add dimensions text
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.font = `${Math.min(config.width, config.height) / 40}px Arial`;
+            ctx.fillText(`${config.width} × ${config.height}px`, config.width / 2, config.height - 30);
+            
+            return canvas;
+        }
+
+        // Generate all images
+        function generateAllImages() {
+            const preview = document.getElementById('imagePreview');
+            preview.innerHTML = '';
+            
+            imageConfigs.forEach(config => {
+                const card = document.createElement('div');
+                card.className = 'preview-card';
+                
+                const title = document.createElement('h4');
+                title.textContent = config.name;
+                card.appendChild(title);
+                
+                const canvas = generateImage(config);
+                card.appendChild(canvas);
+                
+                const dimensions = document.createElement('p');
+                dimensions.textContent = `Dimensions: ${config.width} × ${config.height}px`;
+                dimensions.style.margin = '10px 0';
+                card.appendChild(dimensions);
+                
+                const downloadBtn = document.createElement('button');
+                downloadBtn.textContent = 'Download This Image';
+                downloadBtn.className = 'btn btn-download';
+                downloadBtn.onclick = () => downloadSingleImage(config);
+                card.appendChild(downloadBtn);
+                
+                preview.appendChild(card);
+            });
+        }
+
+        // Download single image
+        function downloadSingleImage(config) {
+            const canvas = document.getElementById(`canvas-${config.id}`);
+            if (!canvas) return;
+            
+            canvas.toBlob(blob => {
+                const link = document.createElement('a');
+                link.download = config.name;
+                link.href = URL.createObjectURL(blob);
+                link.click();
+                URL.revokeObjectURL(link.href);
+            }, 'image/jpeg', 0.9);
+        }
+
+        // Download all images as ZIP
+        async function downloadAllImages() {
+            const zip = new JSZip();
+            const imagesFolder = zip.folder("images");
+            
+            // Add generated images
+            for (const config of imageConfigs) {
+                const canvas = document.getElementById(`canvas-${config.id}`);
+                if (canvas) {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+                    imagesFolder.file(config.name, blob);
+                }
+            }
+            
+            // Add README file
+            const readmeContent = `KEMA Website Images\n==================\n\nThis folder contains placeholder images for the KEMA website.\n\nREPLACE THESE IMAGES WITH REAL KEMA PHOTOS:\n\n1. hero-bg.jpg - Main background image for hero section\n2. hero-mobile.jpg - Mobile version of hero background\n3. team-group.jpg - KEMA leadership team photo\n4. community-event.jpg - Community gathering photo\n5. kenyan-culture.jpg - Cultural elements display\n6. food-cuisine.jpg - Kenyan food display\n7. unity-gathering.jpg - Unity event photo\n8. education-support.jpg - Educational support activity\n\nPhotography Guidelines:\n- Use high-quality, well-lit photos\n- Show diverse community members\n- Include Kenyan cultural elements\n- Capture genuine moments\n- Optimize for web (compress images)\n\nFile Structure:\nPlace these images in your 'images' folder and update the paths in index.html.`;
+            
+            imagesFolder.file("README.txt", readmeContent);
+            
+            // Generate and download ZIP
+            const content = await zip.generateAsync({type: "blob"});
+            saveAs(content, "kema-website-images.zip");
+        }
+
+        // Generate images on page load
+        window.onload = generateAllImages;
+    </script>
+</body>
+</html>
